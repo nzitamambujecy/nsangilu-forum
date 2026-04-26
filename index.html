@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSANGILU – Forum du Grand Kasaï 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --or: #C9A84C;
+    --or-clair: #E8C96A;
+    --or-sombre: #8B6914;
+    --marine: #0D1B2A;
+    --marine-moyen: #1A2F4A;
+    --marine-clair: #243B55;
+    --blanc: #F5F0E8;
+    --gris-doux: #D4C9B0;
+    --rouge-kasai: #8B1A1A;
+    --vert-kasai: #2D5016;
+    --or-rgb: 201, 168, 76;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--marine);
+    color: var(--blanc);
+    font-family: 'Crimson Pro', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(13, 27, 42, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem; font-weight: 900;
+    color: var(--or);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gris-doux); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--or); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 7rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 70%, rgba(139,26,26,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 60%, rgba(45,80,22,0.10) 0%, transparent 60%),
+      linear-gradient(170deg, #0D1B2A 0%, #0A1520 50%, #0D1B2A 100%);
+  }
+
+  /* geometric African pattern overlay */
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(45deg, var(--or) 0, var(--or) 1px, transparent 0, transparent 50%),
+      repeating-linear-gradient(-45deg, var(--or) 0, var(--or) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--or);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 900; line-height: 0.9;
+    color: transparent;
+    background: linear-gradient(135deg, var(--or-clair) 0%, var(--or) 40%, var(--or-sombre) 70%, var(--or) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    letter-spacing: 0.05em;
+    animation: fadeUp 0.8s 0.15s ease both;
+    text-shadow: none;
+    filter: drop-shadow(0 0 60px rgba(201,168,76,0.3));
+  }
+
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    font-weight: 300; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--blanc);
+    margin: 0.5rem 0 2rem;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .hero-edition {
+    display: inline-block;
+    border: 1px solid var(--or);
+    padding: 0.4rem 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.2em;
+    color: var(--or); text-transform: uppercase;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+
+  .hero-tagline {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-style: italic; font-weight: 300;
+    color: var(--gris-doux); line-height: 1.6;
+    max-width: 600px; margin: 0 auto 3.5rem;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .hero-infos {
+    display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.55s ease both;
+    margin-bottom: 3rem;
+  }
+  .hero-info-item {
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  }
+  .hero-info-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--or);
+  }
+  .hero-info-value {
+    font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700; color: var(--blanc);
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--or) 0%, var(--or-sombre) 100%);
+    color: var(--marine); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1rem 3rem;
+    transition: all 0.3s; animation: fadeUp 0.8s 0.65s ease both;
+    position: relative; overflow: hidden;
+  }
+  .hero-cta::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%); transition: transform 0.3s;
+  }
+  .hero-cta:hover::after { transform: translateX(0); }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(201,168,76,0.4); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeUp 1s 1s ease both;
+    opacity: 0.5;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--or), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%,100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.3; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--or);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700;
+    line-height: 1.15; color: var(--blanc);
+    margin-bottom: 1.5rem;
+  }
+  .section-title span { color: var(--or); }
+  .gold-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--or), transparent);
+    margin-bottom: 3rem;
+  }
+
+  /* ── À PROPOS ── */
+  #apropos { background: var(--marine-moyen); }
+  .apropos-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .apropos-text p {
+    font-size: 1.15rem; line-height: 1.85; color: var(--gris-doux);
+    margin-bottom: 1.2rem;
+  }
+  .apropos-text p strong { color: var(--or); font-weight: 600; }
+
+  .provinces-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .province-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1.2rem 1.5rem;
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .province-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--or); transform: scaleY(0); transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .province-card:hover::before { transform: scaleY(1); }
+  .province-card:hover { border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.04); }
+  .province-card h4 {
+    font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--or); margin-bottom: 0.3rem;
+  }
+  .province-card p { font-size: 0.85rem; color: var(--gris-doux); }
+  .province-card.highlight { grid-column: span 2; }
+
+  /* ── OBJECTIFS ── */
+  #objectifs { background: var(--marine); }
+  .objectifs-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .objectif-card {
+    padding: 2rem;
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .objectif-card:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+  }
+  .objectif-icon {
+    font-size: 2rem; margin-bottom: 1rem; display: block;
+  }
+  .objectif-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--or); margin-bottom: 0.8rem;
+  }
+  .objectif-card p { font-size: 0.95rem; line-height: 1.7; color: var(--gris-doux); }
+
+  /* ── SECTEURS ── */
+  #secteurs { background: var(--marine-moyen); }
+  .secteurs-strip {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+    margin-top: 3rem;
+  }
+  .secteur-item {
+    background: var(--marine-moyen);
+    padding: 2rem 1rem;
+    text-align: center;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .secteur-item:hover { background: rgba(201,168,76,0.08); }
+  .secteur-item .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .secteur-item p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gris-doux);
+  }
+
+  /* ── KEYNOTES / PUBLIC ── */
+  #public { background: var(--marine); }
+  .public-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    margin-top: 3rem;
+  }
+  .public-card {
+    text-align: center; padding: 2rem 1rem;
+    border-top: 2px solid var(--or);
+    background: rgba(201,168,76,0.03);
+    transition: all 0.3s;
+  }
+  .public-card:hover { background: rgba(201,168,76,0.08); transform: translateY(-3px); }
+  .public-card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .public-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--or);
+  }
+
+  /* ── STATS ── */
+  #stats {
+    background: linear-gradient(135deg, var(--marine-clair) 0%, var(--marine) 100%);
+    position: relative; overflow: hidden;
+  }
+  #stats::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    position: relative;
+  }
+  .stat-card { text-align: center; padding: 2rem; }
+  .stat-number {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900;
+    color: var(--or); line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gris-doux);
+  }
+  .stat-divider {
+    width: 1px; background: rgba(201,168,76,0.2);
+    height: 60px; align-self: center;
+    display: none;
+  }
+
+  /* ── PARTENAIRES ── */
+  #partenaires { background: var(--marine-moyen); }
+  .partenaires-list {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    margin-top: 3rem; align-items: center; justify-content: center;
+  }
+  .partenaire-badge {
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 0.8rem 1.8rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gris-doux);
+    transition: all 0.3s;
+  }
+  .partenaire-badge:hover { border-color: var(--or); color: var(--or); }
+  .partenaire-badge.featured {
+    border-color: var(--or); color: var(--or);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* ── INSCRIPTION ── */
+  #inscription {
+    background: var(--marine);
+    text-align: center;
+  }
+  .inscription-wrapper {
+    max-width: 700px; margin: 0 auto;
+  }
+  .inscription-wrapper .section-title { font-size: clamp(2rem, 5vw, 3.5rem); }
+  .inscription-text {
+    font-size: 1.1rem; line-height: 1.8; color: var(--gris-doux);
+    margin-bottom: 3rem;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-grid.full { grid-template-columns: 1fr; }
+  input, select, textarea {
+    width: 100%; padding: 0.9rem 1.2rem;
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--blanc);
+    font-family: 'Crimson Pro', serif; font-size: 1rem;
+    outline: none; transition: border-color 0.3s;
+    appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(213,201,176,0.5); }
+  input:focus, select:focus, textarea:focus { border-color: var(--or); }
+  select option { background: var(--marine-moyen); }
+  textarea { resize: vertical; min-height: 100px; }
+  .btn-submit {
+    width: 100%; padding: 1.1rem;
+    background: linear-gradient(135deg, var(--or) 0%, var(--or-sombre) 100%);
+    border: none; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--marine); transition: all 0.3s; margin-top: 0.5rem;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(201,168,76,0.35); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--marine-moyen);
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .contact-info h3 {
+    font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--or); margin-bottom: 2rem;
+  }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem;
+  }
+  .contact-item .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .contact-item div { font-size: 0.95rem; line-height: 1.6; color: var(--gris-doux); }
+  .contact-item strong { color: var(--blanc); display: block; font-size: 0.8rem;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .social-links { display: flex; gap: 1rem; margin-top: 2rem; }
+  .social-link {
+    width: 40px; height: 40px; border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--or); text-decoration: none; font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+  .social-link:hover { background: var(--or); color: var(--marine); border-color: var(--or); }
+
+  .hashtag {
+    font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 900;
+    color: transparent;
+    background: linear-gradient(135deg, var(--or-clair), var(--or-sombre));
+    -webkit-background-clip: text; background-clip: text;
+    margin-top: 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070E17;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif; font-size: 0.9rem; color: var(--or);
+    letter-spacing: 0.2em; margin-bottom: 0.5rem;
+  }
+  .footer-text {
+    font-size: 0.8rem; color: rgba(213,201,176,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ── NOTIFICATION ── */
+  .notif {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--marine-clair);
+    border: 1px solid var(--or);
+    padding: 1rem 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 0.05em;
+    color: var(--blanc); z-index: 9999;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.4s ease;
+    max-width: 300px;
+  }
+  .notif.show { transform: translateY(0); opacity: 1; }
+  .notif span { color: var(--or); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .apropos-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .objectifs-grid, .public-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .secteurs-strip { grid-template-columns: repeat(3, 1fr); }
+    .provinces-grid { grid-template-columns: 1fr; }
+    .province-card.highlight { grid-column: span 1; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hero-infos { gap: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .objectifs-grid, .public-grid, .stats-grid { grid-template-columns: 1fr; }
+    .secteurs-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="nav-logo">NSANGILU</a>
+  <ul class="nav-links">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#objectifs">Objectifs</a></li>
+    <li><a href="#secteurs">Secteurs</a></li>
+    <li><a href="#public">Public cible</a></li>
+    <li><a href="#partenaires">Partenaires</a></li>
+    <li><a href="#inscription">S'inscrire</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Les Collines de Selembao ASBL &amp; Fondation Kibassa Espoir présentent</p>
+    <h1 class="hero-title">NSANGILU</h1>
+    <p class="hero-subtitle">Forum du Grand Kasaï</p>
+    <div class="hero-edition">Première Édition 2026</div>
+    <p class="hero-tagline">
+      "Ensemble pour un Grand Kasaï prospère, uni et tourné vers l'avenir"
+    </p>
+    <div class="hero-infos">
+      <div class="hero-info-item">
+        <span class="hero-info-label">Date</span>
+        <span class="hero-info-value">10 &amp; 11 Novembre 2026</span>
+      </div>
+      <div class="hero-info-item">
+        <span class="hero-info-label">Lieu</span>
+        <span class="hero-info-value">Kananga, Grand Kasaï</span>
+      </div>
+      <div class="hero-info-item">
+        <span class="hero-info-label">Hashtag</span>
+        <span class="hero-info-value">#NSANGILU2026</span>
+      </div>
+    </div>
+    <a href="#inscription" class="hero-cta">Participer au Forum</a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── À PROPOS ── -->
+<section id="apropos">
+  <div class="container">
+    <div class="apropos-grid">
+      <div class="apropos-text reveal">
+        <p class="section-label">À propos</p>
+        <h2 class="section-title">Le <span>Grand Kasaï</span> à l'heure de sa transformation</h2>
+        <div class="gold-line"></div>
+        <p>
+          <strong>NSANGILU</strong>, symbole de rassemblement et de convergence des énergies, est un cadre stratégique de réflexion, de mobilisation et d'actions concrètes en faveur du développement du Grand Kasaï.
+        </p>
+        <p>
+          Le Grand Kasaï regorge d'immenses richesses et d'un potentiel humain exceptionnel. Ce forum est la plateforme de référence qui réunit décideurs, investisseurs, entrepreneurs, experts, partenaires techniques et financiers pour promouvoir les investissements, renforcer les partenariats et accélérer le développement durable de la région.
+        </p>
+        <p>
+          Un forum économique, social et culturel pour transformer les potentialités du Kasaï en <strong>prospérité durable et inclusive</strong>.
+        </p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p class="section-label">5 Provinces — Une vision commune</p>
+        <div class="provinces-grid" style="margin-top:1rem">
+          <div class="province-card">
+            <h4>Kasaï</h4>
+            <p>Province fondatrice</p>
+          </div>
+          <div class="province-card">
+            <h4>Kasaï Central</h4>
+            <p>Cœur du Grand Kasaï</p>
+          </div>
+          <div class="province-card">
+            <h4>Kasaï Oriental</h4>
+            <p>Richesses minières</p>
+          </div>
+          <div class="province-card">
+            <h4>Lomami</h4>
+            <p>Terres agricoles</p>
+          </div>
+          <div class="province-card highlight">
+            <h4>Sankuru</h4>
+            <p>Biodiversité &amp; ressources naturelles</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem; padding:1.5rem; border-left:3px solid var(--or); background:rgba(201,168,76,0.04)">
+          <p style="font-style:italic; font-size:0.95rem; color:var(--gris-doux); line-height:1.7">
+            "Rassembler · Échanger · Investir · Développer · Prospérer"
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OBJECTIFS ── -->
+<section id="objectifs">
+  <div class="container">
+    <p class="section-label reveal">Pourquoi participer</p>
+    <h2 class="section-title reveal">Objectifs <span>du Forum</span></h2>
+    <div class="gold-line reveal"></div>
+    <div class="objectifs-grid">
+      <div class="objectif-card reveal reveal-delay-1">
+        <span class="objectif-icon">📈</span>
+        <h3>Investissement</h3>
+        <p>Valoriser les opportunités d'investissement et promouvoir les secteurs porteurs du Grand Kasaï à l'échelle nationale et internationale.</p>
+      </div>
+      <div class="objectif-card reveal reveal-delay-2">
+        <span class="objectif-icon">🤝</span>
+        <h3>Partenariats</h3>
+        <p>Faciliter les rencontres B2B et conclure des partenariats structurants entre acteurs publics et privés.</p>
+      </div>
+      <div class="objectif-card reveal reveal-delay-3">
+        <span class="objectif-icon">🌍</span>
+        <h3>Diaspora</h3>
+        <p>Mobiliser la diaspora kasaïenne pour qu'elle contribue activement au développement économique et social de la région.</p>
+      </div>
+      <div class="objectif-card reveal reveal-delay-1">
+        <span class="objectif-icon">💡</span>
+        <h3>Entrepreneuriat</h3>
+        <p>Promouvoir l'entrepreneuriat local et valoriser les initiatives des PME et acteurs économiques de la région.</p>
+      </div>
+      <div class="objectif-card reveal reveal-delay-2">
+        <span class="objectif-icon">⚖️</span>
+        <h3>Fiscalité &amp; Climat des affaires</h3>
+        <p>Panel spécial sur les réformes fiscales, incitations aux investissements et la formalisation des entreprises.</p>
+      </div>
+      <div class="objectif-card reveal reveal-delay-3">
+        <span class="objectif-icon">🌟</span>
+        <h3>Rayonnement</h3>
+        <p>Contribuer au rayonnement national du Grand Kasaï et défendre des politiques publiques favorables au développement durable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTEURS ── -->
+<section id="secteurs">
+  <div class="container">
+    <p class="section-label reveal">Domaines d'intervention</p>
+    <h2 class="section-title reveal">Secteurs <span>Prioritaires</span></h2>
+    <div class="gold-line reveal"></div>
+    <p class="reveal" style="color:var(--gris-doux); font-size:1.05rem; margin-bottom:0; max-width:600px">
+      Six axes stratégiques pour transformer les potentialités du Grand Kasaï en moteurs de croissance inclusive.
+    </p>
+    <div class="secteurs-strip reveal">
+      <div class="secteur-item">
+        <div class="icon">⛏️</div>
+        <p>Mines &amp; Ressources Naturelles</p>
+      </div>
+      <div class="secteur-item">
+        <div class="icon">🌾</div>
+        <p>Agriculture &amp; Agro-industrie</p>
+      </div>
+      <div class="secteur-item">
+        <div class="icon">🏗️</div>
+        <p>Infrastructures &amp; Transport</p>
+      </div>
+      <div class="secteur-item">
+        <div class="icon">💻</div>
+        <p>Numérique &amp; Innovation</p>
+      </div>
+      <div class="secteur-item">
+        <div class="icon">⚡</div>
+        <p>Énergie</p>
+      </div>
+      <div class="secteur-item">
+        <div class="icon">🏭</div>
+        <p>Commerce, PME &amp; Industrie</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PUBLIC CIBLE ── -->
+<section id="public">
+  <div class="container">
+    <p class="section-label reveal">À qui s'adresse NSANGILU</p>
+    <h2 class="section-title reveal">Un rendez-vous <span>rassembleur</span></h2>
+    <div class="gold-line reveal"></div>
+    <div class="public-grid">
+      <div class="public-card reveal reveal-delay-1">
+        <div class="icon">🏛️</div>
+        <h4>Institutions Publiques</h4>
+      </div>
+      <div class="public-card reveal reveal-delay-2">
+        <div class="icon">📊</div>
+        <h4>Investisseurs Nationaux &amp; Étrangers</h4>
+      </div>
+      <div class="public-card reveal reveal-delay-3">
+        <div class="icon">💼</div>
+        <h4>Entrepreneurs &amp; PME</h4>
+      </div>
+      <div class="public-card reveal reveal-delay-4">
+        <div class="icon">🌍</div>
+        <h4>Diaspora Kasaïenne</h4>
+      </div>
+      <div class="public-card reveal reveal-delay-1">
+        <div class="icon">🏦</div>
+        <h4>Banques &amp; Institutions Financières</h4>
+      </div>
+      <div class="public-card reveal reveal-delay-2">
+        <div class="icon">🤝</div>
+        <h4>Partenaires Techniques &amp; Financiers</h4>
+      </div>
+      <div class="public-card reveal reveal-delay-3">
+        <div class="icon">👥</div>
+        <h4>Société Civile &amp; ONG</h4>
+      </div>
+      <div class="public-card reveal reveal-delay-4">
+        <div class="icon">📰</div>
+        <h4>Médias</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-number">+16M</div>
+        <div class="stat-label">Habitants dans le Grand Kasaï</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-number">+300K</div>
+        <div class="stat-label">km² de potentiel à valoriser</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Provinces réunies</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-4">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Jours de Forums &amp; Panels</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTENAIRES ── -->
+<section id="partenaires">
+  <div class="container">
+    <p class="section-label reveal">Sous le haut patronage</p>
+    <h2 class="section-title reveal">Partenaires <span>&amp; Soutiens</span></h2>
+    <div class="gold-line reveal"></div>
+    <div class="partenaires-list reveal">
+      <div class="partenaire-badge featured">Les Collines de Selembao ASBL</div>
+      <div class="partenaire-badge featured">Fondation Kibassa Espoir</div>
+      <div class="partenaire-badge featured">Fondation Kibassa Sport</div>
+      <div class="partenaire-badge">DGI – Direction Générale des Impôts</div>
+      <div class="partenaire-badge">DGDA – Douanes &amp; Accises</div>
+      <div class="partenaire-badge">ANAPI</div>
+      <div class="partenaire-badge">Autorités de la RDC</div>
+    </div>
+    <div style="margin-top:3rem; padding:2rem; border:1px solid rgba(201,168,76,0.2); text-align:center;" class="reveal">
+      <p style="font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--or); margin-bottom:0.8rem;">Marraine officielle</p>
+      <p style="font-family:'Cinzel',serif; font-size:1.3rem; color:var(--blanc);">Madame Isabelle Kibassa Maliba Tshisekedi</p>
+      <p style="font-size:0.9rem; color:var(--gris-doux); margin-top:0.3rem;">Ambassadrice itinérante du Président de la République Démocratique du Congo</p>
+    </div>
+    <div style="margin-top:2rem; padding:1.5rem; background:rgba(201,168,76,0.04); border-left:3px solid var(--or); text-align:left;" class="reveal">
+      <p style="font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--or); margin-bottom:0.5rem;">Agenda international</p>
+      <p style="font-size:1rem; color:var(--gris-doux);">Forum préparatoire à <strong style="color:var(--blanc)">Bruxelles</strong> – Septembre 2026 : présentation des potentialités des provinces aux investisseurs internationaux.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── INSCRIPTION ── -->
+<section id="inscription">
+  <div class="container">
+    <div class="inscription-wrapper">
+      <p class="section-label reveal">Rejoignez-nous</p>
+      <h2 class="section-title reveal">S'inscrire au <span>Forum</span></h2>
+      <div class="gold-line reveal" style="margin:0 auto 2rem"></div>
+      <p class="inscription-text reveal">
+        Manifestez votre intérêt et soyez parmi les premiers informés des modalités d'accès au Forum NSANGILU 2026.
+      </p>
+      <form id="form-inscription" class="reveal">
+        <div class="form-grid">
+          <input type="text" placeholder="Prénom *" required>
+          <input type="text" placeholder="Nom *" required>
+        </div>
+        <div class="form-grid">
+          <input type="email" placeholder="Email *" required>
+          <input type="tel" placeholder="Téléphone">
+        </div>
+        <div class="form-grid full" style="margin-bottom:1rem">
+          <select>
+            <option value="" disabled selected>Vous représentez…</option>
+            <option>Institution publique</option>
+            <option>Investisseur</option>
+            <option>Entrepreneur / PME</option>
+            <option>Diaspora kasaïenne</option>
+            <option>Banque / Institution financière</option>
+            <option>Partenaire technique ou financier</option>
+            <option>Société civile / ONG</option>
+            <option>Média</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-grid full" style="margin-bottom:1rem">
+          <select>
+            <option value="" disabled selected>Province d'origine / d'intérêt</option>
+            <option>Kasaï</option>
+            <option>Kasaï Central</option>
+            <option>Kasaï Oriental</option>
+            <option>Lomami</option>
+            <option>Sankuru</option>
+            <option>Hors Grand Kasaï</option>
+            <option>International</option>
+          </select>
+        </div>
+        <div class="form-grid full" style="margin-bottom:1rem">
+          <textarea placeholder="Message ou secteur d'intérêt (optionnel)"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Soumettre ma candidature →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="section-label">Nous contacter</p>
+        <h2 class="section-title">Informations <span>pratiques</span></h2>
+        <div class="gold-line"></div>
+        <div class="contact-item">
+          <span class="icon">📍</span>
+          <div>
+            <strong>Lieu</strong>
+            Kananga, Province du Kasaï Central<br>République Démocratique du Congo
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📅</span>
+          <div>
+            <strong>Date</strong>
+            10 &amp; 11 Novembre 2026
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📞</span>
+          <div>
+            <strong>Téléphone</strong>
+            +243 81 088 88 88<br>+243 97 000 00 00
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">✉️</span>
+          <div>
+            <strong>Email</strong>
+            contact@lescollinedeselembao.org<br>info@nsangilu-forum.cd
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">🌐</span>
+          <div>
+            <strong>Web</strong>
+            www.nsangilu-forum.cd
+          </div>
+        </div>
+        <div class="social-links">
+          <a class="social-link" href="#" title="Facebook">f</a>
+          <a class="social-link" href="#" title="LinkedIn">in</a>
+          <a class="social-link" href="#" title="X / Twitter">𝕏</a>
+          <a class="social-link" href="#" title="YouTube">▶</a>
+        </div>
+        <div class="hashtag">#NSANGILU2026</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div style="height:100%; display:flex; flex-direction:column; justify-content:center; gap:2rem;">
+          <div style="padding:2rem; border:1px solid rgba(201,168,76,0.2)">
+            <p style="font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--or); margin-bottom:1rem;">Organisation</p>
+            <p style="font-size:1.1rem; color:var(--blanc); font-family:'Cinzel',serif; margin-bottom:0.3rem">Les Collines de Selembao ASBL</p>
+            <p style="font-size:0.9rem; color:var(--gris-doux); font-style:italic">Agir ensemble, Impacter durablement.</p>
+          </div>
+          <div style="padding:2rem; border:1px solid rgba(201,168,76,0.2)">
+            <p style="font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--or); margin-bottom:1rem;">Partenaire</p>
+            <p style="font-size:1.1rem; color:var(--blanc); font-family:'Cinzel',serif; margin-bottom:0.3rem">Fondation Kibassa Espoir</p>
+            <p style="font-size:0.9rem; color:var(--gris-doux); font-style:italic">Éduquer – Accompagner – Inspirer pour un avenir meilleur</p>
+          </div>
+          <div style="padding:2rem; background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(201,168,76,0.04)); border:1px solid var(--or)">
+            <p style="font-size:1.05rem; color:var(--blanc); line-height:1.7; font-style:italic">
+              "Ensemble, faisons du Grand Kasaï un modèle de croissance inclusive et durable pour la RDC."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">NSANGILU — FORUM DU GRAND KASAÏ</div>
+  <div class="footer-text">Première Édition · 10 &amp; 11 Novembre 2026 · Kananga, RDC · #NSANGILU2026</div>
+  <div class="footer-text" style="margin-top:0.3rem">© 2026 Les Collines de Selembao ASBL · Tous droits réservés</div>
+</footer>
+
+<!-- ── NOTIFICATION ── -->
+<div class="notif" id="notif">
+  ✓ <span>Inscription enregistrée !</span> Nous vous contacterons prochainement.
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form
+  document.getElementById('form-inscription').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const notif = document.getElementById('notif');
+    notif.classList.add('show');
+    this.reset();
+    setTimeout(() => notif.classList.remove('show'), 4000);
+  });
+
+  // Nav active
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--or)' : '';
+    });
+  });
+</script>
+</body>
+</html>
